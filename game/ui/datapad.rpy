@@ -4,14 +4,14 @@
 
 screen datapad():
     modal True
-    zorder 130
+    zorder 160
 
     key "K_ESCAPE" action Hide("datapad")
     key "K_TAB" action Hide("datapad")
 
     add "gui/overlay/confirm.png"
-    add "images/ui/scanlines.png"
-    add "images/ui/scan_bar.png" at ui_scan_sweep
+    add "images/ui/bokeh_glow.png" at ui_bokeh_drift(0.18, 0.30, 18.0, 0.20, 1.3)
+    add "images/ui/bokeh_glow.png" at ui_bokeh_drift(0.84, 0.72, 15.0, 0.18, 1.1)
 
     frame at ui_modal_pop:
         xsize 1560
@@ -146,8 +146,8 @@ screen datapad():
                     ## Left character selector
                     vbox:
                         xsize 410
-                        spacing 12
-                        for cid in ["elena", "kira", "tomas", "hale"]:
+                        spacing 10
+                        for cid in ["elena", "kira", "tomas", "hale", "priya"]:
                             $ _d = DOSSIERS_DB[cid]
                             button at ui_nav_btn:
                                 style "sci_list_button"
@@ -156,11 +156,11 @@ screen datapad():
                                 hbox:
                                     spacing 14
                                     yalign 0.5
-                                    add Solid(_d["accent"], xsize=5, ysize=46)
+                                    add Solid(_d["accent"], xsize=5, ysize=42)
                                     vbox:
-                                        spacing 3
-                                        text _d["name"] size 21 bold True color "#F0F8FF"
-                                        text _d["role"] size 14 color "#7FA4BC"
+                                        spacing 2
+                                        text _d["name"] size 20 bold True color "#F0F8FF"
+                                        text _d["role"] size 13 color "#7FA4BC"
 
                     ## Right dossier panel
                     frame:
@@ -174,6 +174,7 @@ screen datapad():
                             elena_affinity if selected_dossier_id == "elena" else
                             kira_affinity if selected_dossier_id == "kira" else
                             tomas_trust if selected_dossier_id == "tomas" else
+                            priya_trust if selected_dossier_id == "priya" else
                             hale_suspicion
                         )
                         $ _tier = relationship_tier(_score, selected_dossier_id)
@@ -190,6 +191,8 @@ screen datapad():
                                     add "images/ui/portrait_kira.png" xsize 148 ysize 148
                                 elif selected_dossier_id == "tomas":
                                     add "images/ui/portrait_tomas.png" xsize 148 ysize 148
+                                elif selected_dossier_id == "priya":
+                                    add "images/ui/portrait_priya.png" xsize 148 ysize 148
                                 else:
                                     add "images/ui/portrait_hale.png" xsize 148 ysize 148
                                 vbox:
@@ -220,14 +223,18 @@ screen datapad():
                             text _sel["bio"] style "sci_body_text"
 
                             null height 6
-                            text "FIELD OBSERVATIONS (EPISODE 01)" size 15 bold True color "#00E5C3" kerning 2.2
+                            text "FIELD OBSERVATIONS" size 15 bold True color "#00E5C3" kerning 2.2
                             if selected_dossier_id == "elena":
-                                if flag_elena_confided:
+                                if flag_ep2_kiss_elena:
+                                    text "• Shared a deeply intimate sanctuary moment in Medbay before the Sub-Deck 0 breach." style "sci_body_text" size 20 color "#A8EDE2"
+                                elif flag_elena_confided:
                                     text "• Confided in you about the Nereid-B survey team's synchronized neural anomalies." style "sci_body_text" size 20 color "#A8EDE2"
                                 else:
                                     text "• Running double shifts in Medbay. Hiding deeper exhaustion behind steady composure." style "sci_body_text" size 20
                             elif selected_dossier_id == "kira":
-                                if flag_kira_respected:
+                                if flag_ep2_kiss_kira:
+                                    text "• Dropped her corporate armor completely in the Deck 2 alcove; fighting shoulder-to-shoulder with you." style "sci_body_text" size 20 color "#FFC2B8"
+                                elif flag_kira_respected:
                                     text "• Recognized your calm authority during the corridor standoff; questioning Hale's containment orders." style "sci_body_text" size 20 color "#FFC2B8"
                                 else:
                                     text "• Treating you as an unvetted outsider under Helios Security Directive 09-BLACK." style "sci_body_text" size 20
@@ -236,21 +243,29 @@ screen datapad():
                                     text "• Helped recover the intentional thermal bypass shim from Scrubber Stack 3B." style "sci_body_text" size 20 color "#B8DEFA"
                                 else:
                                     text "• Working non-stop on Deck 3 to stabilize station oxygen output." style "sci_body_text" size 20
+                            elif selected_dossier_id == "priya":
+                                if flag_priya_rescued:
+                                    text "• Extracted alive from Sub-Deck 0 Cargo Vault C; holds direct xeno-geological data on Specimen Zero." style "sci_body_text" size 20 color "#F8DC9E"
+                                else:
+                                    text "• Officially listed on Nereid-B rotation; bloodied data chip suggests Hale sealed her in Sub-Deck 0." style "sci_body_text" size 20 color "#F2D79B"
                             else:
-                                text "• Sealed Executive Deck & Sub-Deck 0 immediately after communications failed." style "sci_body_text" size 20 color "#F2D79B"
+                                if flag_ep2_hale_confronted:
+                                    text "• Unmasked at gunpoint in Sub-Deck 0; triggered the 45 MW overload before being incapacitated." style "sci_body_text" size 20 color "#F2D79B"
+                                else:
+                                    text "• Sealed Executive Deck & Sub-Deck 0 immediately after communications failed." style "sci_body_text" size 20 color "#F2D79B"
 
             ## ================================================================
             ## TAB 3: STATION DECK TELEMETRY
             ## ================================================================
             else:
                 vbox at ui_panel_enter:
-                    spacing 18
+                    spacing 14
                     xfill True
                     text "ORBITAL RELAY STATION IX — LIVE STRUCTURAL & LIFE-SUPPORT MAP" size 16 bold True color "#00E5C3" kerning 2.2
 
-                    grid 2 3:
+                    grid 2 4:
                         xfill True
-                        spacing 18
+                        spacing 12
                         for dkey, dlabel in DECK_LABELS:
                             $ _st = deck_status.get(dkey, "NOMINAL")
                             $ _col = (
@@ -259,26 +274,26 @@ screen datapad():
                                 "#00E5C3"
                             )
                             frame:
-                                background Frame("images/ui/card_glass.png", 24, 24)
-                                padding (26, 22)
+                                background Frame("images/ui/card_glass.png", 20, 20)
+                                padding (24, 15)
                                 xfill True
                                 hbox:
                                     xfill True
                                     yalign 0.5
                                     hbox:
-                                        spacing 14
+                                        spacing 12
                                         yalign 0.5
                                         add Solid(_col, xsize=9, ysize=9) at ui_pulse_beacon yalign 0.5
                                         vbox:
-                                            spacing 4
-                                            text dlabel size 19 bold True color "#EEF8FF"
-                                            text "ATMOSPHERE SEAL: ACTIVE" size 13 color "#6E92AC" kerning 1.4
+                                            spacing 2
+                                            text dlabel size 18 bold True color "#EEF8FF"
+                                            text "ATMOSPHERE SEAL: ACTIVE" size 12 color "#6E92AC" kerning 1.4
                                     frame:
                                         xalign 1.0
                                         yalign 0.5
                                         background Solid("#0B1E2E")
-                                        padding (16, 7)
-                                        text _st size 15 bold True color _col kerning 2.0
+                                        padding (14, 6)
+                                        text _st size 14 bold True color _col kerning 2.0
 
                     null height 8
                     frame:
