@@ -1,33 +1,28 @@
-﻿# The script of the game goes in this file.
-
-# Declare characters used by this game. The color argument colorizes the
-# name of the character.
-
-define e = Character("Eileen")
-
-
-# The game starts here.
+## ============================================================================
+## STATION IX — Main Entry Point
+## ============================================================================
 
 label start:
+    $ hud_visible = False
+    $ alert_mode = False
+    $ blackout_active = False
 
-    # Show a background. This uses a placeholder by default, but you can
-    # add a file (named either "bg room.png" or "bg room.jpg") to the
-    # images directory to show it.
+    stop music fadeout 0.8
+    scene bg docking_bay at bg_cinematic, vfx_glitch_burst
 
-    scene bg room
+    play sound "audio/sfx/datapad_open.wav"
+    pause 0.35
 
-    # This shows a character sprite. A placeholder is used, but you can
-    # replace it by adding a file named "eileen happy.png" to the images
-    # directory.
+    aria "Docking complete. Welcome to Station IX, Chief Mediator."
+    aria "Please enter your first name to log in."
 
-    show eileen happy
+    python:
+        _entered = renpy.input("Confirm your first name:", default="Alex", length=18).strip()
+        player_name = _entered if _entered else "Alex"
 
-    # These display lines of dialogue.
+    play sound "audio/sfx/ui_click.wav"
+    aria "Confirmed: [player_name] [player_surname]. Level 4 Safety Inspector."
+    aria "Orbit is stable. Minor signal static expected near the outer ring."
 
-    e "You've created a new Ren'Py game."
-
-    e "Once you add a story, pictures, and music, you can release it to the world!"
-
-    # This ends the game.
-
-    return
+    pause 0.45
+    jump ep1_start
