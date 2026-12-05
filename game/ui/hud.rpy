@@ -27,7 +27,7 @@ screen station_hud():
             frame at ui_hud_slide:
                 xpos 26
                 ypos 16
-                xsize 540
+                xsize 560
                 ysize 58
                 padding (22, 8)
                 background (
@@ -49,13 +49,15 @@ screen station_hud():
                         yalign 0.5
                         hbox:
                             spacing 10
+                            yalign 0.5
                             text ("ALERT // RED CONDITION" if alert_mode else "STATION IX // TELEMETRY"):
                                 font "fonts/RobotoCondensed-SemiBold.ttf"
                                 size 12
                                 bold True
                                 kerning 2.4
                                 color ("#FF687F" if alert_mode else "#5E96B4")
-                            text ("● " + get_blackout_str()):
+                            add Solid("#FF5B73" if blackout_active else "#00E5C3", xsize=4, ysize=4) yalign 0.5
+                            text get_blackout_str():
                                 font "fonts/RobotoCondensed-SemiBold.ttf"
                                 size 12
                                 bold True
@@ -69,7 +71,7 @@ screen station_hud():
 
             ## 2. CENTER-RIGHT POD: Ultra-Slim Life Support & Crew Morale Micro-Gauges
             frame at ui_hud_slide:
-                xpos 1052
+                xpos 1068
                 ypos 16
                 xsize 532
                 ysize 58
@@ -438,3 +440,4 @@ screen episode2_summary_card():
                 spacing 18
                 textbutton "OPEN DATAPAD" at ui_pill_hover style "sci_tab_button" action Show("datapad")
                 textbutton "RETURN TO MAIN MENU" at ui_pill_hover style "sci_close_button" action MainMenu(confirm=False)
+                textbutton "WATCH EPISODE CREDITS >>" at ui_pill_hover style "mg_primary_button" action Return("credits")

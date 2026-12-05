@@ -100,9 +100,9 @@ screen kinetic_caption(headline, subline="", style_mode="cinematic", accent="#00
                         color "#F2FAFF"
                         kerning 1.4
                         line_spacing 6
-                        slow (getattr(persistent, "text_fx_mode", "dissolve") != "instant")
+                        slow (getattr(persistent, "text_fx_mode", "holo_scan") != "instant")
                         slow_cps 78
-                        textshader "dissolve:u__duration=10.0"
+                        textshader "s9_holo_scan"
                         outlines [(2, "#02060C", 0, 1)]
                     add Solid(accent, xsize=240, ysize=2) at ui_divider_grow
 
@@ -180,9 +180,9 @@ screen kinetic_caption(headline, subline="", style_mode="cinematic", accent="#00
                     size 30
                     color "#F6FAFF"
                     line_spacing 8
-                    slow (getattr(persistent, "text_fx_mode", "dissolve") != "instant")
+                    slow (getattr(persistent, "text_fx_mode", "holo_scan") != "instant")
                     slow_cps 72
-                    textshader "dissolve:u__duration=12.0"
+                    textshader "s9_quantum_rise"
                     outlines [(2, "#02050A", 0, 1)]
                 add Solid(accent, xsize=160, ysize=2) at ui_divider_grow xalign 0.5
 
@@ -218,9 +218,9 @@ screen kinetic_caption(headline, subline="", style_mode="cinematic", accent="#00
                     size 34
                     color "#F0F8FF"
                     line_spacing 9
-                    slow (getattr(persistent, "text_fx_mode", "dissolve") != "instant")
+                    slow (getattr(persistent, "text_fx_mode", "holo_scan") != "instant")
                     slow_cps 74
-                    textshader "dissolve:u__duration=10.0"
+                    textshader "s9_quantum_rise"
                     outlines [(2, "#02060C", 0, 2)]
 
     ## Subtle bottom-right advance cue (only when manual click advance is active)
