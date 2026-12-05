@@ -9,6 +9,7 @@ init python:
         "kira": "#FF645A",
         "hale": "#E8B858",
         "tomas": "#7EB8E6",
+        "priya": "#F2B84B",
         "aria": "#8CF4FF",
         "comms": "#FFB020",
         "narrator": "#4A6580",
@@ -56,6 +57,13 @@ define tomas = Character(
     who_color="#7EB8E6",
     what_color="#F2F8FC",
     callback=make_speaker_cb("tomas")
+)
+
+define priya = Character(
+    "Dr. Priya Nair",
+    who_color="#F2B84B",
+    what_color="#F6F2E8",
+    callback=make_speaker_cb("priya")
 )
 
 define aria = Character(

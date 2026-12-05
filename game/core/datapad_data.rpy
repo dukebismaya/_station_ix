@@ -104,6 +104,125 @@ init python:
                 "VENTILATION LOCKERS BEFORE O2 DROPS BELOW 70—' [CARRIER SEVERED]"
             ),
         },
+        "log_relay_decrypt": {
+            "code": "SYS-DEC-09",
+            "title": "Quantum Relay Carrier Intercept",
+            "sender": "CORRIDOR RELAY BUS // MERCER DIAGNOSTIC",
+            "timestamp": "BLACKOUT T-71:40:00",
+            "classification": "CONFIDENTIAL EVIDENCE",
+            "body": (
+                "DECRYPTED HANDSHAKE PACKET FROM RELAY TRUNK 02:\n"
+                "SOLAR_FLUX: +11.2% BASELINE (NON-DISRUPTIVE)\n"
+                "AUTH_TOKEN: HALE-09 // EXECUTIVE MANUAL KILL-SWITCH\n\n"
+                "CONCLUSION: Earth blackout was engineered locally three minutes "
+                "prior to Orbital Arrival audit."
+            ),
+        },
+        "log_specimen_harmonic": {
+            "code": "MED-RES-742",
+            "title": "7.42 Hz Non-Biological Standing Wave",
+            "sender": "DR. ELENA VANCE & A. MERCER",
+            "timestamp": "BLACKOUT T-66:15:00",
+            "classification": "BIO-ANOMALY",
+            "body": (
+                "Harmonic bandpass isolation across all four Nereid-B survey "
+                "technicians revealed identical phase-locked spikes at 7.42 Hz.\n\n"
+                "Wave propagation vector points vertically downward beneath Medbay "
+                "flooring toward Sub-Deck 0 Cargo Vault C."
+            ),
+        },
+        "log_oversight_cipher": {
+            "code": "OVR-PRIV-01",
+            "title": "Oversight Private Eyes-Only Addendum",
+            "sender": "OVERSIGHT DIRECTORATE // DEAD-DROP CHIP",
+            "timestamp": "BLACKOUT T-62:55:00",
+            "classification": "TOP SECRET",
+            "body": (
+                "MERCER: Six months ago Helios-Vanguard filed patents on an "
+                "unlisted deep-core resonator pulled from Nereid-B.\n\n"
+                "If Station IX enters unscheduled comms silence, verify life-support "
+                "authority and prevent orbital extraction under any circumstances."
+            ),
+        },
+        "log_shuttle_manifest": {
+            "code": "DOCK-04-ICE",
+            "title": "Nereid-B Shuttle Hoist Inspection",
+            "sender": "DOCKING BAY 04 // FIELD NOTE",
+            "timestamp": "BLACKOUT T-62:35:00",
+            "classification": "FIELD INTEL",
+            "body": (
+                "Checked Survey Shuttle Boreas-II cargo winch in Docking Bay 04.\n\n"
+                "Magnetic hoist clamps show hairline thermal stress from a 4.2-ton "
+                "cryo-cylinder transferred directly to Sub-Deck 0 under guard—plus "
+                "residual nitrogen frost emitting a faint crystalline click."
+            ),
+        },
+        "log_ep2_ration_riot": {
+            "code": "SEC-03-RIOT",
+            "title": "Deck 3 Mess Hall Rationing Incident",
+            "sender": "KIRA SOLIS // SECURITY LOG",
+            "timestamp": "BLACKOUT T-54:20:00",
+            "classification": "INCIDENT REPORT",
+            "body": (
+                "Station O2 dropped into Yellow Conservation (65%). Crew rumor "
+                "confirmed Executive Deck sealed off with independent life support.\n\n"
+                "Twelve deckhands attempted to force the galley bulkheads. Three "
+                "minor injuries logged; containment held with Mercer's intervention."
+            ),
+        },
+        "log_ep2_priya_chip": {
+            "code": "SUB0-NAIR-KEY",
+            "title": "Dr. Priya Nair's Hidden Data Chip",
+            "sender": "DR. PRIYA NAIR // LEAD XENO-GEOLOGIST",
+            "timestamp": "RECOVERED FROM MESS VENT LOCKER",
+            "classification": "CRITICAL EVIDENCE",
+            "body": (
+                "Found smeared with dried blood inside Mess Hall Vent Locker 4B "
+                "alongside a physical Sub-Deck 0 lift keycard.\n\n"
+                "VOICE TRANSCRIPT: 'Hale locked me inside Cargo Vault C when I "
+                "refused to ramp the magnetic ring past 40 megawatts. The crystal "
+                "learns neural patterns. Every time he powers it, it answers back.'"
+            ),
+        },
+        "log_ep2_quarantine_sync": {
+            "code": "MED-QRT-02",
+            "title": "Medbay Quarantine — Synchronized Awakening",
+            "sender": "DR. ELENA VANCE // CMO",
+            "timestamp": "BLACKOUT T-46:10:00",
+            "classification": "BIO-ALERT",
+            "body": (
+                "All four Nereid-B drill technicians woke simultaneously during "
+                "the 7.42 Hz power surge, repeating the exact same phrase:\n"
+                "'THE ICE IS OPEN. OPEN THE RING.'\n\n"
+                "Quarantine shutters engaged across Ward B."
+            ),
+        },
+        "log_ep2_hale_manifesto": {
+            "code": "EXEC-ZERO-00",
+            "title": "Project HELIOS-ZERO Executive Brief",
+            "sender": "DIRECTOR MARCUS HALE // VAULT TERMINAL",
+            "timestamp": "BLACKOUT T-38:00:00",
+            "classification": "BLACK-OMEGA",
+            "body": (
+                "Specimen Zero outputs self-sustaining zero-point harmonic flux "
+                "exceeding fusion yield by four orders of magnitude.\n\n"
+                "Earth Oversight would bury it in committee for fifty years. "
+                "VANGUARD-IV extracts the core regardless of station casualties."
+            ),
+        },
+        "log_ep2_vanguard_arrival": {
+            "code": "RADAR-VGD-04",
+            "title": "VANGUARD-IV Early Orbital Arrival",
+            "sender": "A.R.I.A. LONG-RANGE SENSOR ARRAY",
+            "timestamp": "BLACKOUT T-34:00:00",
+            "classification": "EXTREME PRIORITY",
+            "body": (
+                "HELIOS RETRIEVAL FRIGATE VANGUARD-IV DROPPED OUT OF JUMP "
+                "24 HOURS AHEAD OF SCHEDULE.\n\n"
+                "INTERCEPT TRAJECTORY LOCKED ON STATION IX DOCKING BAY 04. "
+                "ARMED BOARDING SHUTTLES LAUNCHING IN 45 MINUTES."
+            ),
+        },
     }
 
     DOSSIERS_DB = {
@@ -159,13 +278,28 @@ init python:
             ),
             "portrait_key": "hale_portrait",
         },
+        "priya": {
+            "name": "Dr. Priya Nair",
+            "role": "Lead Xeno-Geologist // Nereid-B Survey",
+            "accent": "#F2B84B",
+            "age": "34",
+            "bio": (
+                "Lead deep-core geophysicist who supervised the Nereid-B ice-crust "
+                "excavation. Brilliant, stubborn, and the first scientist to realize "
+                "Specimen Zero wasn't inert mineral. Listed 'on surface rotation' "
+                "after refusing Hale's 45 MW ring calibration."
+            ),
+            "portrait_key": "priya_portrait",
+        },
     }
 
     DECK_LABELS = [
         ("obs", "DECK 01 // OBSERVATION & COMMS"),
         ("corridor", "DECK 02 // CENTRAL SPINE CORRIDOR"),
         ("medbay", "DECK 02 // INFIRMARY & BIO-LAB"),
+        ("quarters", "DECK 02 // CREW QUARTERS"),
         ("mess", "DECK 03 // CREW MESS COMMONS"),
         ("reactor", "DECK 03 // REACTOR & O2 SCRUBBERS"),
+        ("docking", "DECK 04 // SHUTTLE DOCKING BAY"),
         ("exec", "SUB-DECK 0 // EXECUTIVE VAULT"),
     ]
