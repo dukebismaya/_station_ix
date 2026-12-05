@@ -1,15 +1,14 @@
 ## ============================================================================
 ## STATION IX — EPISODE 01: DEAD SIGNAL (Hours 72 -> 58)
-## Dynamic Multi-Pose Blinking Sprites + Background Staging
 ## ============================================================================
 
 label ep1_start:
 
-    ## Cinematic Episode 1 Title Card
+    ## Non-Skippable Cinematic Episode 1 Title Card
     window hide
     scene black
     show screen episode_title_card("EPISODE 01", "DEAD SIGNAL", "ORBITAL RELAY STATION IX // HYPERION-IV")
-    pause 4.1
+    call screen cutscene_lock(4.1)
     hide screen episode_title_card
 
     ## ------------------------------------------------------------------------
@@ -22,83 +21,83 @@ label ep1_start:
     $ station_o2 = 96
     $ crew_morale = 74
 
-    play music "audio/bgm/station_orbit_theme.wav" fadein 2.0
+    play music "audio/bgm/bgm_station_calm.mp3" fadein 1.8
     show screen vfx_orbital_dust
+    show screen cinematic_letterbox
     scene bg observation_deck at bg_cinematic with slow_fade
 
-    thought "Three hundred million kilometers from the nearest jump-gate, silence has weight."
-    thought "Beyond the curved viewport, Hyperion-IV fills half the sky—a colossal ocean of bruised indigo and molten amber storms. Above its horizon hangs Nereid-B, pale as a shard of bone."
-    thought "Somewhere beneath that ice, Helios-Vanguard has spent nine months digging. And for the past six weeks, Station IX has been bleeding power, sleep, and people."
+    window hide
+    call screen kinetic_caption("ORBITAL RELAY STATION IX — 41,200 KM ABOVE HYPERION-IV", "DAY 01 // SAFETY INSPECTOR ARRIVAL", style_mode="tactical", accent="#00E5C3", auto_dur=2.6)
+    hide screen cinematic_letterbox
+
+    thought "Twelve days on a cramped shuttle, and I'm finally here. Outside the glass, Hyperion-IV fills half the sky."
+    thought "Three power failures in six weeks. Half the sick bay full. Something on this station is broken."
 
     play sound "audio/sfx/airlock_hiss.wav"
-    pause 0.3
+    play music "audio/bgm/bgm_tension_corporate.mp3" fadeout 1.2 fadein 1.2
+    pause 0.25
 
     show hale neutral at stage_left, focus_on
     show kira neutral at stage_right, focus_off
 
-    hale "Ah—[player_name] Mercer. Forgive the spartan docking welcome. Out here, hospitality always loses to orbital mechanics."
+    hale "[player_name] Mercer. Glad you made it. Sorry for the quiet welcome—it's been a rough week."
 
-    thought "Director Marcus Hale smiles like a man who rehearses warmth in a mirror. Silver-streaked hair, immaculate charcoal lapel, gold corporate pin catching the gas giant's light."
-    thought "Two paces behind his right shoulder stands someone who isn't smiling at all."
+    show hale neutral at pos_left, focus_off
+    show kira tense at pos_right, focus_on
 
-    show hale neutral at focus_off
-    show kira tense at focus_on
+    thought "Marcus Hale smiles like a smooth politician. The woman behind him doesn't smile at all—hand resting right near her stun baton."
 
-    thought "Matte-black tactical vest. Steel-blue eyes that have already measured my height, my stride, and whether my carry-case holds a sidearm."
+    show kira neutral at pos_right, focus_off
+    show hale smug at pos_left, focus_on
 
-    show kira neutral at focus_off
-    show hale smug at focus_on
+    hale "Meet Kira Solis, Chief of Security. She keeps eighty-four tired crew members from killing each other."
 
-    hale "Allow me to introduce my Chief of Security, Kira Solis. She keeps eighty-four overworked specialists from tearing the hull open when the coffee synth breaks."
+    show hale neutral at pos_left, focus_off
+    show kira neutral at pos_right, focus_on
 
-    show hale neutral at focus_off
-    show kira neutral at focus_on
+    kira "Mercer. Your papers say routine power check. Funny—headquarters doesn't send a crisis fixer just for flickering lights."
 
-    kira "Mediator."
-    kira "Your audit docket says you're here for power fluctuations and morale. Funny—Oversight usually sends a junior analyst for flickering lights, not a crisis troubleshooter."
-
-    show kira neutral at focus_off
+    show kira neutral at pos_right, focus_off
 
     menu:
-        "How do you open the room?"
+        "How do you answer them?"
 
-        "{color=#00E5C3}DIRECT  //{/color}  \"Funny—stations with nothing to hide don't greet an auditor with armed security.\"":
+        "{color=#00E5C3}DIRECT  //{/color}  \"Clean stations don't greet an inspector with armed guards.\"":
             $ adjust_affinity("kira", 1)
             $ adjust_affinity("hale", 1)
             $ flag_kira_respected = True
-            mc "Funny—stations with nothing to hide don't greet an infrastructure auditor with tactical security at the airlock."
-            show kira warm at focus_on
-            thought "For half a second, the corner of Kira's mouth twitches—not quite a smile, more like the grudging acknowledgment of a clean parry."
-            kira "Fair hit, Mercer. I like people who don't pretend they're blind."
-            show kira neutral at focus_off
-            show hale smug at focus_on
-            hale "Chief Solis takes her oath literally. Which is precisely why you'll find Station IX spotless."
+            mc "Funny. Stations with nothing to hide don't greet an inspector with armed security."
+            show kira warm at pos_right, focus_on
+            kira "Fair point. Good to know you pay attention."
+            show kira neutral at pos_right, focus_off
+            show hale smug at pos_left, focus_on
+            hale "Chief Solis just takes safety seriously, [player_name]."
 
-        "{color=#68D8FF}MEASURED  //{/color}  \"I'm here to make sure your crew gets home alive, Chief. Nothing more.\"":
+        "{color=#68D8FF}CALM  //{/color}  \"I just want your crew safe until the next shuttle arrives.\"":
             $ adjust_affinity("kira", 1)
             $ adjust_morale(2)
-            mc "Oversight sent me because three power brownouts in six weeks is how deep-space stations lose hulls. I'm here to keep eighty-four people breathing—not hunt scapegoats."
-            show kira neutral at focus_on
-            kira "...Words are cheap at docking, Mercer. Let's see if you still talk like that after a shift on Deck 3."
-            show kira neutral at focus_off
-            show hale neutral at focus_on
-            hale "Admirable focus. You'll get along famously with Dr. Vance."
+            mc "Three blackouts in six weeks is dangerous. I'm not here to punish anyone—I just want eighty-four people alive."
+            show kira neutral at pos_right, focus_on
+            kira "Easy talk up here. Let's see if you stay calm down in the engine bay."
+            show kira neutral at pos_right, focus_off
+            show hale neutral at pos_left, focus_on
+            hale "Good attitude. You and Dr. Vance will get along."
 
-        "{color=#E8B858}PROBE HALE  //{/color}  \"Let's start with the Nereid-B survey telemetry delays, Director.\"":
+        "{color=#E8B858}PUSH HALE  //{/color}  \"Skip the tour. Tell me about the missing drill reports.\"":
             $ adjust_affinity("hale", 2)
-            mc "Then let's save time, Director. Oversight flagged delayed packets from your Nereid-B drill detachment and a fourteen percent jump in medical leave. Where do we start?"
-            show hale tense at focus_on
-            thought "Hale's cordial mask freezes for a fraction of a heartbeat—just long enough for Kira's gaze to flick sideways toward him."
-            hale "Hyperion-IV's magnetosphere chews up tightbeam packets like static, [player_name]. As for medical leave—deep-orbit fatigue. Nothing a week of calm mediation won't cure."
-            show hale neutral at focus_off
+            $ flag_probed_hale = True
+            mc "Let's skip the small talk, Director. Your moon drill logs are missing, and sick bay visits just jumped. What's going on?"
+            show hale tense at pos_left, focus_on
+            hale "Space storms mess up our radio every winter, [player_name]. And the crew just has cabin fever. Nothing unusual."
+            show hale neutral at pos_left, focus_off
 
-    show hale neutral at focus_on
-    hale "Come. Let me show you our quantum relay telemetry before we head down to—"
+    show hale neutral at pos_left, focus_on
+    hale "Come on. I'll pull up the logs before we—"
 
     ## ------------------------------------------------------------------------
-    ## SCENE 2: DEAD SIGNAL — THE 72-HOUR BLACKOUT
+    ## SCENE 2: DEAD SIGNAL — THE 72-HOUR BLACKOUT (CINEMATIC SEQUENCE)
     ## ------------------------------------------------------------------------
-    stop music fadeout 0.3
+    stop music fadeout 0.25
     hide screen vfx_orbital_dust
     play sound "audio/sfx/hull_shudder.wav"
     with shake_heavy
@@ -117,49 +116,54 @@ label ep1_start:
     $ set_deck_status("reactor", "CRITICAL")
     $ set_deck_status("exec", "LOCKDOWN")
 
-    play music "audio/bgm/alert_tension.wav" fadein 1.0
-    scene bg observation_alert at cam_handheld_alert with flash_red
-    pause 0.7
+    play music "audio/bgm/bgm_panic_blackout.mp3" fadein 0.7
+    show screen vfx_alert_sweep
+    show screen cinematic_letterbox
+    scene cg ep1_blackout_shatter at cam_shockwave_impact, vfx_glitch_burst with cut_crimson
+    call screen kinetic_caption("EARTH SIGNAL LOST — 72-HOUR BLACKOUT", "RED ALERT // DECK 03 OXYGEN TANK LEAKING", style_mode="alert", auto_dur=2.6)
 
-    thought "The floor bucks beneath my boots—a deep, metallic groan vibrating up through the spine of the station."
-    thought "Directly above the side console, the glowing cyan hologram of Earth's relay network shatters into jagged crimson static."
+    thought "The floor slams under our boots! Across the deck, the Earth comms screen shatters into red static and dies."
 
-    aria "CRITICAL ALERT. EARTH-ORBIT QUANTUM CARRIER LOST. BACKUP TIGHTBEAM ARRAY UNRESPONSIVE."
-    aria "ESTIMATED BLACKOUT WINDOW: SEVENTY-TWO HOURS. SECONDARY ALERT: DECK 3 OXYGEN SCRUBBER STACK 3B PRESSURE LOSS DETECTED."
+    aria "Warning. Earth radio link lost. Backup relay offline."
+    aria "Blackout time: seventy-two hours. Warning: Deck 3 oxygen tank 3B is losing pressure."
 
     $ unlock_log("log_blackout_alert")
 
+    ## Quick cinematic strobe cut before returning to character dialogue
+    scene bg observation_alert_alt at cam_snap_in with cut_flash
+    pause 0.35
+    hide screen cinematic_letterbox
+    scene bg observation_alert at cam_handheld_alert with shot_dissolve
     show hale tense at stage_left, focus_on
     show kira tense at stage_right, focus_off
 
-    hale "Damn it—the magnetospheric front hit six hours early!"
-    thought "His pulse should be spiking. Instead, his eyes dart straight to his wrist terminal—checking a countdown he already expected."
+    hale "Damn it—the solar storm hit early!"
+    thought "He yells loud enough for everyone to hear... while casually checking his watch."
 
-    show hale tense at focus_off
-    show kira tense at focus_on
+    show hale tense at pos_left, focus_off
+    show kira tense at pos_right, focus_on
 
-    kira "Earth link is flatlined, Director. And Deck 3 just dropped eight percent O2 in forty seconds—that's not a solar storm!"
+    kira "Earth is gone, Director! And Deck 3 just lost eight percent air in one minute—no storm does that!"
 
-    show kira tense at focus_off
-    show hale tense at focus_on
+    show kira tense at pos_right, focus_off
+    show hale tense at pos_left, focus_on
 
-    hale "Lock down Sector 01 and seal the Executive Deck until I can assess the relay core. Chief Solis—keep civilian personnel clear of the lower junctions. That is an order."
+    hale "Seal the top deck! I'm locking down the Executive Wing to protect the core. Kira, keep everyone out of the lower decks—that's an order!"
 
     hide hale with quick_dissolve
     play sound "audio/sfx/airlock_hiss.wav"
     with shake_light
-
-    thought "Before I can even challenge him, Hale steps cleanly into the armored executive lift—and the bulkhead locks slam shut with a deafening pneumatic hiss."
+    call screen kinetic_caption("EXECUTIVE LIFT SEALED // DIRECTOR HALE OFFLINE", "OVERRIDE CODE: HALE-09", style_mode="alert", accent="#FF3B5C", auto_dur=1.8)
 
     show kira tense at stage_center, focus_on
-    thought "Left alone under the pulsing crimson beacons, Kira stares at the sealed lift door for one taut second. Then she turns her steel gaze straight on me."
+    thought "The heavy titanium lift doors slam shut in our faces. Kira stares at the locked door, jaw tight."
 
-    kira "Stay right where I can see you, Mercer."
-    mc "Your Director just sealed himself behind titanium while Deck 3 vents breathable air. You can stand here guarding an empty room, or you can follow me to the Reactor Bay."
+    kira "Don't move, Mercer."
+    mc "Your boss just hid behind a steel wall while Deck 3 runs out of air. Guard an empty door, or come help me fix it."
 
-    show kira tense at react_startle
-    kira "You don't give orders on my station."
-    mc "I'm not giving orders. I'm keeping eighty-four people from suffocating."
+    show kira tense at pos_center, react_startle
+    kira "You don't give orders here."
+    mc "I'm not giving orders. I'm trying to keep eighty-four people breathing."
 
     ## ------------------------------------------------------------------------
     ## SCENE 3: CORRIDOR STANDOFF — KIRA SOLIS
@@ -167,49 +171,72 @@ label ep1_start:
     $ set_location("CENTRAL SPINE CORRIDOR // SECTOR 02")
     $ set_blackout_time(71, 44)
     play sound "audio/sfx/airlock_hiss.wav"
-    scene bg corridor_alert at cam_handheld_alert with med_dissolve
+    play music "audio/bgm/bgm_tension_corporate.mp3" fadeout 0.9 fadein 0.9
+    scene bg corridor_dim at cam_snap_in with shot_dissolve
+    pause 0.3
+    show screen cinematic_letterbox
+    scene cg ep1_corridor_standoff at cam_dutch_tension, vfx_action_grit(0.72) with cut_crimson
+    call screen kinetic_caption("CENTRAL CORRIDOR // SECURITY STANDOFF", "TRUST NOBODY IN THE DARK", style_mode="tactical", accent="#FF7B6B", auto_dur=2.2)
 
-    thought "Emergency strobes bleed crimson down the brushed steel ribs of Sector 02. Somewhere behind a sealed hatch, crew voices shout over the hiss of rerouted vents."
-    thought "Halfway to the Deck 3 lift, Kira steps squarely across my path—close enough that I can smell ozone and cold gun oil."
-
-    show kira tense at stage_closeup, focus_on
+    thought "Halfway down the hall, Kira steps right into my path—hand snapping onto her electric baton."
 
     kira "Hold it."
-    kira "Twelve hours after you dock, Earth goes dark and our primary O2 stack blows a gasket. Give me one good reason I shouldn't lock you in a holding berth until comms come back."
+    kira "You dock twelve hours ago. Suddenly Earth goes dark and our air breaks. Give me one reason not to lock you in a cell."
+
+    hide screen cinematic_letterbox
+    scene bg corridor_alert at cam_handheld_alert with shot_dissolve
+    show kira tense at stage_closeup, focus_on
 
     menu:
-        "How do you handle Kira's confrontation?"
+        "Kira isn't joking. What do you say?"
 
-        "{color=#00E5C3}SYSTEMS ANALYSIS  //{/color}  \"Check A.R.I.A.'s weather array. Solar flux is normal. Someone faked the storm.\"":
+        "{color=#00E5C3}SHOW PROOF  //{/color}  \"Check the weather scan. There is no storm. Someone cut comms inside.\"":
             $ adjust_affinity("kira", 2)
             $ flag_kira_respected = True
             $ flag_found_relay_override = True
-            mc "Pull up the raw external weather feed on your cuff, Solis. Solar flux is within eleven percent of baseline. No storm knocked out that relay—someone killed it from inside."
-            show kira vulnerable at focus_on
-            thought "She doesn't blink. Her fingers flick across her holographic wrist-cuff, pulling up the live weather telemetry string I just named."
-            thought "I watch the exact moment the numbers hit her. Her jaw tightens."
-            kira "...Eleven point two percent. And the diagnostic override carries an Executive token."
-            mc "Still think I'm the threat in this hallway?"
-            show kira warm at focus_on
-            kira "No. Which means whatever is happening on this station just got a hell of a lot uglier."
-            kira "Move, Mercer. I've got your six down to Deck 3."
+            mc "Check your wrist screen, Solis. Space weather is totally calm. No storm killed our radio—someone turned it off from inside."
+            show kira vulnerable at pos_closeup, focus_on
+            thought "She taps her cuff. Her eyes widen as the numbers load."
+            kira "...Weather is normal. And the shutdown came from an Executive key."
+            mc "Still want to arrest me?"
+            show kira warm at pos_closeup, focus_on
+            kira "No. Which means we've got a much bigger problem. Let's go—I've got your back."
 
-        "{color=#68D8FF}CALM AUTHORITY  //{/color}  \"Put your hand off that baton, Kira. Panic kills faster than thin air.\"":
+        "{color=#68D8FF}STAY CALM  //{/color}  \"Easy, Kira. Fighting here won't save our air.\"":
             $ adjust_affinity("kira", 1)
             $ adjust_morale(3)
-            mc "Take a breath and look at my hands. No weapon, no override key, and my pulse is slower than yours. If we fight each other in a hallway while O2 bleeds out, nobody wins."
-            show kira neutral at focus_on
-            thought "For two heartbeat counts, the silence stretches razor-thin. Then her shoulders drop half an inch—her hand leaves the baton."
-            kira "...You're either ice-cold or insane, Mediator."
-            mc "Useful traits in a blackout. Coming?"
-            kira "Right behind you. Try anything clever and you'll still eat deck plating."
+            mc "Look at my hands—no weapon, no keys. Fighting in a hallway while Deck 3 leaks air helps nobody."
+            show kira neutral at pos_closeup, focus_on
+            kira "You've got cold nerves, Mercer."
+            mc "Useful in a crisis. Coming?"
+            kira "Right behind you. Try anything funny and you hit the floor."
 
-        "{color=#FF7B6B}DEFY HER  //{/color}  \"Arrest me if you want—and explain to the crew why they're choking.\"":
+        "{color=#FF7B6B}PUSH BACK  //{/color}  \"Arrest me if you want—and watch the crew choke.\"":
             $ adjust_affinity("kira", -1)
-            mc "Go ahead—cuff me. Drag me to the brig while Tomas Reyes tries to weld a blown O2 manifold alone. See how well your corporate badge holds up when the air runs dry."
-            show kira tense at focus_on
-            kira "Don't lecture me about this crew. I've bled to keep them safe."
-            kira "Get to the lift. If you're lying to me, I won't need a brig."
+            $ flag_kira_defied = True
+            mc "Go ahead, cuff me. Leave the engineer alone with a broken air tank. See how much your badge matters when people pass out."
+            show kira tense at pos_closeup, focus_on
+            kira "Don't lecture me about this crew. Move—and stay in my sight."
+
+    ## MINI-GAME 1: Quantum Relay Signal Tuner (Expose Hale's Auth Token)
+    mc "Wait ten seconds. There's a live cable port on this wall—let's see whose ID really cut the radio."
+    play music "audio/bgm/bgm_minigame_focus.mp3" fadeout 0.5 fadein 0.5
+    window hide
+    call screen mg_signal_tuner
+    if _return == "solved":
+        $ mg_signal_solved = True
+        $ flag_found_relay_override = True
+        $ adjust_affinity("kira", 2)
+        $ unlock_log("log_relay_decrypt")
+        with cut_cyan_shock
+        show kira vulnerable at pos_closeup, focus_on
+        thought "The static clears—stamped right over the kill switch: KEY HALE-09."
+        kira "Hale pulled the plug himself. Okay, Mercer—I'm with you. Let's move."
+    else:
+        $ flag_found_relay_override = True
+        $ unlock_log("log_relay_decrypt")
+        show kira neutral at pos_closeup, focus_on
+        kira "An Executive shutdown code. Whatever Hale is hiding, we're finding it tonight."
 
     ## ------------------------------------------------------------------------
     ## SCENE 4: REACTOR & O2 SCRUBBER BAY — SABOTAGE ON DECK 3
@@ -218,84 +245,102 @@ label ep1_start:
     $ set_blackout_time(71, 18)
     $ station_o2 = 81
     play sound "audio/sfx/airlock_hiss.wav"
+    play music "audio/bgm/bgm_action_reactor.mp3" fadeout 0.7 fadein 0.7
+    show screen vfx_reactor_sparks
     scene bg reactor_bay at cam_handheld_alert with med_dissolve
+    call screen kinetic_caption("DECK 03 // REACTOR & AIR SCRUBBER BAY", "O2 PRESSURE FALLING — STACK 3B CRITICAL", style_mode="alert", accent="#FFB020", auto_dur=2.1)
 
-    thought "Heat and sharp chemical coolant hit me the second the blast doors part. Scrubber Stack 3B towers thirty feet overhead, coughing ghostly ribbons of vapor across the catwalk."
+    thought "Hot steam blasts our faces as the doors slide open. Giant oxygen pipes rattle overhead, leaking white mist."
 
     show tomas tense at stage_left, focus_on
     show kira neutral at stage_right, focus_off
 
-    tomas "About damn time! Tell me one of you brought a functioning brain and not another corporate memo!"
+    tomas "Finally! Tell me you brought tools and not a corporate clipboard!"
+    mc "[player_name] Mercer, Safety Mediation. How bad is it, Tomas?"
+    tomas "Bad! We're losing air every three minutes—and look what I found inside the pipe!"
 
-    mc "[player_name] [player_surname]—Systems Mediation. Talk to me, Tomas. How bad is Stack 3B?"
+    show tomas neutral at pos_left, focus_on
+    tomas "A burnt bypass chip. Someone crawled in here and rigged the tank to leak slowly on purpose."
 
-    tomas "Bad enough that we're bleeding a percent of breathable air every three minutes! Look at this—"
+    show tomas neutral at pos_left, focus_off
+    show kira tense at pos_right, focus_on
 
-    show tomas neutral at focus_on
-    thought "Tomas holds up a thumb-sized charred circuit wedge with scorched micro-pins."
+    kira "Sabotage. Why leak the air slowly instead of blowing the whole tank?"
+    mc "Emergency rule 14. If station air drops below forty percent, the auto-SOS beacon fires to Earth—even if Hale blocks comms."
 
-    tomas "Thermal cutoff bypass shim. Somebody climbed into the manifold duct, bridged the safety relay, and forced a controlled pressure dump. Clean work, too—not enough to pop the hull, just enough to bleed our reserves."
+    show kira vulnerable at pos_right, focus_on
+    kira "Someone on this crew risked choking all of us... just to call for help."
 
-    show tomas neutral at focus_off
-    show kira tense at focus_on
+    show kira tense at pos_right, focus_off
+    show tomas tense at pos_left, focus_on
 
-    kira "Sabotage. Why bleed oxygen slowly instead of blowing the whole stack?"
-
-    mc "Helios Maritime Protocol 14."
-    thought "Both of them snap their heads toward me."
-
-    mc "If station O2 drops below forty percent, the emergency hull-distress beacon fires automatically on an unencrypted band—bypassing every executive comms lock on board."
-
-    show kira vulnerable at focus_on
-    thought "For the first time since I met her, Kira looks genuinely shaken."
-    kira "Someone on this crew was desperate enough to choke us... just to scream for help."
-
-    show kira tense at focus_off
-    show tomas tense at focus_on
-
-    tomas "Philosophy later! The manifold's still venting! I can arc-weld the bypass shut right now and save our air—but it'll fry the shim's encryption trace to ash."
-    tomas "Or you hold the manual pressure valve while I pull the intact chip so we can trace whose clearance printed it. Costs us four minutes of air. Your call, Mediator!"
+    tomas "Talk later! This pipe's about to blow! I can weld it shut right now to save air—but it burns the chip so we lose proof."
+    tomas "Or you hold the valves steady while I pull the chip intact. Costs us a bit of air. Your call!"
 
     menu:
-        "Stack 3B is bleeding oxygen. What's the call?"
+        "Stack 3B is leaking fast. What's the call?"
 
-        "{color=#FFB020}PRESERVE EVIDENCE  //{/color}  \"Pull the chip intact. I'll hold the pressure valve—we need proof.\"":
+        "{color=#FFB020}KEEP EVIDENCE  //{/color}  \"Pull the chip out clean. I'll hold the valves!\"":
             $ flag_scrubber_evidence = True
             $ adjust_o2(-4)
             $ adjust_affinity("tomas", 2)
             $ adjust_affinity("elena", 1)
-            mc "Pull the chip intact! If we burn the proof, Hale pins this on 'equipment failure' and buries us all. I've got the manual valve!"
+            mc "Save the chip! Without proof, Hale blames an accident and covers it up. I've got the valves!"
+            ## MINI-GAME 2: Deck 3 O2 Scrubber Pressure Control
+            window hide
+            call screen mg_o2_pressure
+            if _return == "solved":
+                $ mg_o2_solved = True
+                $ adjust_o2(6)
+                $ adjust_affinity("tomas", 1)
+                tomas "Nice hands! You kept every single pipe in the green!"
             play sound "audio/sfx/airlock_hiss.wav"
-            with shake_light
-            thought "Scalding condensation bites through my sleeves as I heave the manual wheel down, muscles burning while Tomas works with surgeon's precision inside the sparking housing."
-            show tomas warm at focus_on
-            tomas "Got it! Chip's clean—and seals are locked! O2 bleed stopped!"
+            show screen cinematic_letterbox
+            scene cg ep1_valve_action at cam_dutch_tension, vfx_thermal_steam(0.90) with shake_light
+            call screen kinetic_caption("EVIDENCE RECOVERED // STACK 3B SEALED", "SABOTAGE CHIP SECURED", style_mode="tactical", accent="#FFB020", auto_dur=2.0)
+            thought "Burning steam blasts my sleeves as I crank the wheel hard while Tomas yanks the chip free!"
+            tomas "Got it! Chip's safe, leak stopped!"
+            hide screen cinematic_letterbox
+            scene bg reactor_bay at cam_handheld_alert with shot_dissolve
+            show tomas warm at stage_left, focus_on
+            show kira neutral at stage_right, focus_off
             $ set_deck_status("reactor", "STRAINED")
             $ unlock_log("log_scrubber_forensics")
-            tomas "You've got nerve, [player_name]. Half the suits from Earth would've fainted at the steam."
-            show tomas warm at focus_off
-            show kira neutral at focus_on
-            kira "Risky call. Four percent O2 might be the difference between life and death on Day Three... but now we have teeth."
+            tomas "Respect, [player_name]. Most corporate suits would've run from that steam."
+            show tomas warm at pos_left, focus_off
+            show kira neutral at pos_right, focus_on
+            kira "Gutsy move. Losing that air hurts—but at least we have hard proof."
 
-        "{color=#00E5C3}SAVE AIR FIRST  //{/color}  \"Fry it and seal the manifold NOW. Every breath counts.\"":
+        "{color=#00E5C3}SAVE AIR FIRST  //{/color}  \"Weld it shut right now! We need every breath!\"":
             $ flag_scrubber_fast_patch = True
             $ adjust_o2(4)
             $ adjust_morale(5)
             $ adjust_affinity("kira", 1)
             $ adjust_affinity("tomas", 1)
-            mc "Burn the bypass and slam the seal shut—now! Evidence won't matter if the lower decks pass out before Hour 48!"
+            mc "Weld it shut now! Proof means nothing if the crew runs out of air tomorrow!"
+            ## MINI-GAME 2: Deck 3 O2 Scrubber Pressure Control
+            window hide
+            call screen mg_o2_pressure
+            if _return == "solved":
+                $ mg_o2_solved = True
+                $ adjust_o2(6)
+                $ adjust_affinity("tomas", 1)
+                tomas "Rock steady! Kept the pressure perfect while I lit the torch!"
             play sound "audio/sfx/airlock_hiss.wav"
-            with shake_light
-            thought "Blue plasma flares off Tomas's arc-welder. The screaming vent dies to a low steady thrum as green status bars blink back online across the catwalk."
-            show tomas warm at focus_on
-            tomas "Seals holding at eighty-five percent! Fast call, Mediator—you just bought this station six extra hours of clean air."
+            show screen cinematic_letterbox
+            scene cg ep1_weld_seal at cam_snap_in, vfx_thermal_steam(1.0) with cut_flash
+            call screen kinetic_caption("MANIFOLD WELDED // AIR PRESSURE SAVED", "+6 HOURS BREATHABLE OXYGEN", style_mode="tactical", accent="#00E5C3", auto_dur=2.0)
+            thought "Blue plasma sparks light up the room as Tomas melts the leak shut. The alarms finally quiet down."
+            tomas "Sealed tight! You just bought us six extra hours of air!"
+            hide screen cinematic_letterbox
+            scene bg reactor_bay at cam_handheld_alert with shot_dissolve
+            show tomas warm at stage_left, focus_off
+            show kira warm at stage_right, focus_on
             $ set_deck_status("reactor", "STABILIZED")
-            show tomas warm at focus_off
-            show kira warm at focus_on
-            kira "Smart. You prioritized survival over politics. I can work with that."
+            kira "Smart call. Survival first. I like how you think."
 
-    show kira neutral at focus_on
-    kira "I'm sweeping the maintenance ducts for whoever planted that shim. You should check Medbay—Dr. Vance had three panic cases brought in the minute the klaxons fired."
+    show kira neutral at pos_right, focus_on
+    kira "I'm searching the air ducts for whoever planted that chip. Go check Medbay—Dr. Vance has sick crew waiting."
 
     hide kira with quick_dissolve
     hide tomas with quick_dissolve
@@ -310,89 +355,147 @@ label ep1_start:
     $ set_deck_status("corridor", "NOMINAL")
     $ set_deck_status("medbay", "STRAINED")
 
-    stop music fadeout 1.4
+    stop music fadeout 1.2
+    hide screen vfx_reactor_sparks
+    hide screen vfx_alert_sweep
     scene black with slow_fade
-    pause 0.5
-    play music "audio/bgm/medbay_intimate.wav" fadein 2.0
+    pause 0.4
+    play music "audio/bgm/bgm_medbay_intimate.mp3" fadein 1.8
     show screen vfx_orbital_dust
     scene bg medbay at bg_cinematic with slow_fade
-
-    thought "Five hours into the blackout, Station IX shifts into low-power conservation mode. The harsh alarms have quieted to a watchful hum."
-    thought "Inside the Medbay, the only warm light comes from a single amber desk lamp casting honeyed shadows across diagnostic glass. Beyond the partition, bio-pods glow faint cyan."
+    call screen kinetic_caption("NIGHT CYCLE // FIVE HOURS INTO BLACKOUT", "SECTOR 02 — MEDBAY INFIRMARY", style_mode="tactical", accent="#4CE8D0", auto_dur=2.1)
 
     show elena vulnerable at stage_center, focus_on
 
-    thought "Dr. Elena Vance stands over a scatter of neural readouts, her chestnut hair loosely pinned back with stray strands framing tired hazel eyes. Even exhausted, there is a quiet gravity to her—the kind that makes a panicking room exhale."
+    thought "Medbay is dim and quiet. Dr. Elena Vance stands over glowing medical charts, tired to the bone."
 
-    elena "If you're here for mild hypoxia, take a seat on Pod Two. If you're here with another corporate waiver from Director Hale, you can leave it in the incinerator."
+    elena "If you're hurt, sit down. If Hale sent you with more paperwork to sign, leave it in the trash."
+    mc "Neither. I brought two hot coffees Tomas hid in Engineering. Thought someone should check on the doctor."
 
-    mc "Neither. I brought two cups of actual synth-espresso Tomas hid behind the reactor pipes—and I figured nobody's asked how the doctor is holding up."
+    show elena warm at pos_center, focus_on
+    elena "You're [player_name] Mercer. Tomas told me you didn't even flinch in the Reactor Bay."
+    elena "And... thank you. I forgot what real coffee tastes like."
 
-    show elena warm at focus_on
-    thought "She looks up—really looks at me—and something tight behind her eyes softens into an unexpected, breathtakingly warm smile."
+    thought "Her cold fingers brush mine as she takes the cup."
 
-    elena "You must be [player_name] Mercer. Tomas messaged me that our new Mediator didn't flinch when Stack 3B blew."
-    elena "And... thank you. Honestly, I forgot what warm caffeine tastes like."
+    show elena neutral at pos_center, focus_on
+    elena "Come look at this screen. I need eyes that don't belong to Marcus Hale."
 
-    thought "Her fingers brush mine as she takes the mug. Her hands are cool—and trembling just faintly from sixteen hours without sleep."
-
-    show elena neutral at focus_on
-    elena "Come here. Quietly. I need to show someone who isn't on Marcus Hale's leash."
-
-    thought "She taps the translucent glass screen. Four glowing teal waveforms rise and fall in eerie, unnatural symmetry."
-
-    show elena tense at focus_on
-    elena "Those are four drill technicians who returned from Nereid-B three days ago. No viral agents. No gas leaks. Yet every single one of them suffers identical migraines—and identical REM theta spikes at the exact same millisecond."
-    elena "When they wake up, they all ask the same question: 'Why is the floor humming?'"
+    show elena tense at pos_center, focus_on
+    elena "Four drill techs came up from the moon three days ago. No virus, clean air—yet all four have severe migraines and identical brain spikes."
+    elena "Every time they wake up, they ask the same thing: 'Why is the floor humming?'"
 
     $ unlock_log("log_medbay_anomaly")
 
-    mc "And Hale?"
+    ## MINI-GAME 3: Medbay Neural Anomaly Scanner
+    mc "Let me filter the background static on these scans. There's a hidden pattern underneath."
+    play music "audio/bgm/bgm_subdeck_anomaly.mp3" fadeout 0.6 fadein 0.6
+    window hide
+    call screen mg_neural_scan
+    if _return == "solved":
+        $ mg_neural_solved = True
+        $ adjust_affinity("elena", 2)
+        $ unlock_log("log_specimen_harmonic")
+        scene bg medbay_lockdown_1 at cam_snap_in, vfx_resonance_pulse with cut_cyan_shock
+        call screen kinetic_caption("7.42 Hz SIGNAL LOCKED // ORIGIN: SUB-DECK 0", "FOUR BRAINS SYNCED TO ONE SOURCE", style_mode="alert", accent="#4CE8D0", auto_dur=2.2)
+        scene bg medbay at bg_cinematic with shot_dissolve
+        show elena vulnerable at stage_center, focus_on
+        elena "Seven point four-two Hertz—coming right from Sub-Deck 0 below us. No machine makes a signal like that."
+    else:
+        $ unlock_log("log_specimen_harmonic")
+        show elena vulnerable at pos_center, focus_on
+        elena "Seven point four-two Hertz, straight from Sub-Deck 0. No normal gear makes a pulse like that."
 
-    show elena vulnerable at focus_on
-    elena "He sealed their medical charts this morning, moved their locked ice-core crate into Sub-Deck 0, and told me to prescribe sedatives. Twelve hours later, Earth goes dark."
-    elena "I've kept eighty-four people glued together for two years, [player_name]. I can stitch ruptured lungs. I can't fight a ghost locked under the floor."
+    mc "And what did Hale do about it?"
+
+    show elena vulnerable at pos_center, focus_on
+    elena "He locked their cargo crate down in Sub-Deck 0 and told me to hand out sleeping pills. Twelve hours later, Earth comms died."
+    elena "I can fix broken bones, [player_name]. I don't know how to fight whatever he hid under our feet."
 
     menu:
-        "Elena's exhaustion is finally showing. How do you respond?"
+        "Elena looks close to breaking down. How do you respond?"
 
-        "{color=#4CE8D0}WARM & CLOSE  //{/color}  Gently cover her trembling hand. \"You're not carrying this station alone anymore, Elena.\"":
+        "{color=#4CE8D0}COMFORT HER  //{/color}  Put your hand over hers. \"You're not alone in this anymore, Elena.\"":
             $ adjust_affinity("elena", 2)
             $ flag_elena_confided = True
             $ adjust_morale(3)
-            show elena blush at react_lean_close
-            thought "I reach across the illuminated console and rest my hand gently over hers. She stills—caught off guard—before turning her palm upward so her fingers lace lightly with mine."
-            mc "Look at me, Elena. You don't have to carry eighty-four lives on your shoulders by yourself anymore. Whatever Hale locked under Sub-Deck 0, we face it together."
-            elena "...Careful, [player_name]. Say things like that at two in the morning in a blackout, and I might actually start believing I can breathe again."
-            thought "Her thumb brushes once across my knuckles—a fleeting, electric warmth that lingers long after she reluctantly draws back."
+            show screen cinematic_letterbox
+            play music "audio/bgm/bgm_romance_elena.mp3" fadeout 0.9 fadein 1.1
+            scene cg elena_hand_hold at cam_romance_drift, vfx_romance_bloom(0.68, 1.0) with shot_dissolve
+            thought "I place my hand gently over hers. She freezes for a second, then curls her fingers warmly around mine."
+            mc "Look at me. You don't have to carry this whole station alone. Whatever Hale hid down there, we face it together."
+            elena "Careful, [player_name]. Talk like that at two in the morning and I might actually start leaning on you."
+            hide screen cinematic_letterbox
+            scene bg medbay at bg_cinematic with shot_dissolve
+            show elena blush at stage_center, focus_on
 
-        "{color=#68D8FF}STEADY & ANALYTICAL  //{/color}  \"Send me the encrypted scans. I'll cross-reference them with the blackout.\"":
+        "{color=#68D8FF}STAY FOCUSED  //{/color}  \"Send me the scans. I'll match them against the blackout.\"":
             $ adjust_affinity("elena", 1)
             $ flag_elena_confided = True
-            mc "Forward the raw theta charts to my Datapad. If the Nereid-B sample emits low-frequency resonance, that explains both your patients and the quantum relay interference."
-            show elena warm at focus_on
-            elena "God... someone who actually listens to data instead of spinning it. Sending them now."
-            elena "Just promise me you won't go knocking on Sub-Deck 0 alone, alright?"
+            mc "Send the scans to my Datapad. If that moon cargo is broadcasting a signal, it explains both your patients and the blackout."
+            play music "audio/bgm/bgm_medbay_intimate.mp3" fadeout 0.9 fadein 1.1
+            show elena warm at pos_center, focus_on
+            elena "Thank god—someone who wants the truth. Sending them now. Just don't go to Sub-Deck 0 alone, okay?"
 
     ## ------------------------------------------------------------------------
-    ## SCENE 6: QUIET CYCLE — CHOOSE YOUR ALLY (ROMANCE SPOTLIGHT)
+    ## SCENE 6: QUIET CYCLE — FREE-ROAM EXPLORATION & NIGHT 1 PARTNER
     ## ------------------------------------------------------------------------
     $ set_blackout_time(62, 15)
 
-    thought "My wrist terminal vibrates softly—two simultaneous pings lighting up the dim medbay glass."
-    thought "Elena glances toward the viewport corridor, slipping off her heavy med-coat. 'I have twenty minutes before the next vitals round... walk with me up to the Observation Deck? I need to see something bigger than metal walls.'"
-    thought "At the exact same instant, an encrypted security text flashes from Kira Solis: 'Mercer. Mess Hall. Five minutes. Found something in Hale's security cache you need to see before sunrise.'"
+    thought "Elena grabs her coat. 'I have twenty minutes before my next check. Walk up to the Observation Deck with me?'"
+    thought "At the same second, a message from Kira hits my wrist: 'Mercer. Mess Hall. Five minutes. Found something in Hale's files.'"
 
+label ep1_quiet_hub:
+    ## Playable 2D Free-Roam Hub: Walk decks, Side Quests, Shop, RPG Combat & Hardware Repair!
+    call rpg_free_roam_hub(start_deck="medbay", story_btn="CHOOSE NIGHT 1 PARTNER >>", ally_default="elena") from _call_rpg_free_roam_hub_ep1
+    play music "audio/bgm/bgm_station_calm.mp3" fadeout 0.8 fadein 0.8 if_changed
+    scene bg corridor_dim at bg_cinematic with shot_dissolve
+    window hide
     menu:
-        "Twenty minutes before the next cycle shift. Who do you spend this quiet hour with?"
+        "Twenty minutes before shift change. Who do you meet?"
 
-        "{color=#4CE8D0}DR. ELENA VANCE  //{/color}  Walk with Elena to the Observation Deck overlooking Hyperion-IV":
+        "{color=#4CE8D0}DR. ELENA VANCE  //{/color}  Walk up to the Observation Deck with Elena":
             $ flag_ep1_night_route = "elena"
             jump ep1_route_elena
 
-        "{color=#FF7B6B}KIRA SOLIS  //{/color}  Meet Kira in the empty Mess Hall to inspect Hale's encrypted cache":
+        "{color=#FF7B6B}KIRA SOLIS  //{/color}  Meet Kira in the empty Mess Hall":
             $ flag_ep1_night_route = "kira"
             jump ep1_route_kira
+
+        "{color=#7EB8E6}STAY SOLO  //{/color}  Stay professional and check the logs alone":
+            $ flag_ep1_night_route = "solo"
+            jump ep1_route_solo
+
+
+## Optional Non-Linear Exploration Vignettes (Kept for Save Compatibility)
+label ep1_bonus_quarters:
+    $ set_location("CREW QUARTERS // BERTH 04-A")
+    scene bg mc_quarters at bg_cinematic with shot_dissolve
+    thought "I unlock my hidden travel drive. Oversight heard rumors months ago that Helios dug something strange out of the moon."
+    $ unlock_log("log_oversight_cipher")
+    $ adjust_morale(2)
+    return
+
+label ep1_bonus_docking:
+    $ set_location("SHUTTLE DOCKING BAY // DECK 04")
+    scene bg docking_bay at bg_cinematic with shot_dissolve
+    play sound "audio/sfx/airlock_hiss.wav"
+    thought "Four tons of heavy cryo-armor were unloaded straight to Sub-Deck 0 under armed guard. Nobody uses that much armor for ice samples."
+    $ unlock_log("log_shuttle_manifest")
+    $ adjust_affinity("hale", 1)
+    return
+
+label ep1_bonus_reactor:
+    $ set_location("REACTOR & O2 SCRUBBER BAY // DECK 03")
+    show screen vfx_reactor_sparks
+    scene bg reactor_bay at bg_cinematic with shot_dissolve
+    show tomas warm at stage_center, focus_on
+    tomas "Back already, [player_name]? Someone is draining huge power straight into Sub-Deck 0. I also sneaked us three percent extra air."
+    $ adjust_affinity("tomas", 1)
+    $ adjust_o2(3)
+    hide tomas with quick_dissolve
+    hide screen vfx_reactor_sparks
+    return
 
 
 ## ============================================================================
@@ -402,40 +505,41 @@ label ep1_route_elena:
     $ set_location("OBSERVATION DECK // LOW-POWER CYCLE")
     $ adjust_affinity("elena", 2)
 
+    play music "audio/bgm/bgm_romance_elena.mp3" fadeout 1.0 fadein 1.3
     scene bg observation_deck at bg_cinematic with slow_fade
     show elena warm at stage_closeup, focus_on
 
-    thought "With the overhead strips dimmed to ten percent, Hyperion-IV becomes a cathedral of swirling gold and shadow. Its warm reflection paints the curve of Elena's collarbone and turns her hazel eyes to liquid amber."
+    thought "Warm gold light from the planet outside washes across Elena's face as she leans against the glass."
 
-    elena "When I first took this contract, I used to come up here every night just to remind myself Earth was still somewhere behind that horizon."
-    elena "Tonight it feels like we're the last two people left in the universe."
-
-    show elena vulnerable at focus_on
-    thought "She leans her elbows on the cold railing, close enough that a stray lock of dark hair brushes my shoulder."
-
+    elena "My first month here, I came up every night just to remember Earth was still out there."
+    show elena vulnerable at pos_closeup, focus_on
     mc "Are you scared, Elena?"
-
-    elena "Terrified. Not of dying—I've seen enough trauma bays to make peace with that. I'm terrified of watching good people turn on each other when the air gets thin."
-    show elena blush at focus_on
-    elena "And then you walk off a shuttle, calm as still water, bringing me stolen coffee and taking the weight right out of my hands."
+    elena "Yeah. Not of dying—I'm scared of watching good people lose their minds if the air runs out."
+    show elena blush at pos_closeup, focus_on
+    elena "Then you walk off a shuttle bringing me stolen coffee and acting like we can actually survive this."
 
     menu:
-        "The viewport glass hums softly around you."
+        "The glass hums softly beside you."
 
-        "Step closer and tuck the loose strand of hair behind her ear.":
+        "Tuck a loose strand of hair behind her ear.":
             $ adjust_affinity("elena", 2)
-            show elena blush at react_lean_close
-            thought "I lift a hand slowly—giving her every second to pull away. She doesn't. Instead, her eyes flutter half-closed as my fingertips brush her cheek and tuck the stray lock behind her ear."
+            $ flag_ep1_elena_intimate = True
+            window hide
+            show screen cinematic_letterbox
+            show screen vfx_orbital_dust
+            scene cg elena_viewport_romance at cam_romance_drift, vfx_romance_bloom(0.72, 1.0) with shot_dissolve
+            call screen kinetic_caption("Outside the glass, golden storms spin in silence. Inside, for one quiet moment, nobody is afraid.", "OBSERVATION DECK // NIGHT CYCLE", style_mode="intimate", accent="#F4C87A")
+            thought "I reach up slowly. She doesn't pull away—her eyes slip half-shut as my fingers brush her cheek."
             elena "[player_name]..."
-            mc "We're going to get everyone through these seventy-two hours, Elena. Including you."
-            thought "Her breath catches softly—warm against my chin as she leans her forehead against mine for one fragile, suspended heartbeat, the whole raging gas giant spinning silently behind us."
+            mc "We're getting everyone through these seventy-two hours, Elena. Including you."
+            thought "She exhales softly and rests her forehead against mine for one quiet second."
+            hide screen cinematic_letterbox
 
-        "Stand shoulder-to-shoulder with her and watch the storm bands.":
+        "Stand shoulder-to-shoulder and watch the planet together.":
             $ adjust_affinity("elena", 1)
-            show elena warm at focus_on
-            mc "Then hold onto that stillness whenever the station starts shaking. I'm not going anywhere."
-            elena "Good. Because I don't think I'd survive this blackout if you did."
-            thought "Her shoulder presses gently against mine, her fingers hooking lightly around my cuff as we watch Nereid-B drift through the starlight."
+            show elena warm at pos_closeup, focus_on
+            mc "I'm not leaving until everyone here is safe."
+            elena "Good. I don't want to ride this blackout out alone."
 
     jump ep1_cliffhanger
 
@@ -447,57 +551,76 @@ label ep1_route_kira:
     $ set_location("CREW MESS COMMONS // DECK 03")
     $ adjust_affinity("kira", 2)
 
-    stop music fadeout 1.2
-    play music "audio/bgm/station_orbit_theme.wav" fadein 1.5
+    stop music fadeout 0.9
+    play music "audio/bgm/bgm_romance_kira.mp3" fadein 1.2
     scene bg mess_hall at bg_cinematic with slow_fade
     show kira neutral at stage_closeup, focus_on
 
-    thought "The cramped Mess Hall is empty save for the low hum of the ration dispensers and three warm pendant pools cutting through the gloom. Kira sits backwards on a steel booth bench, a dark encryption slate glowing beside an untouched mug."
+    kira "You actually showed. Thought you'd stay in Medbay with the doctor."
+    mc "When the security chief wants to talk off the record, I listen."
 
-    kira "You came. Half expected you to stay tucked up in Medbay with the good doctor."
-
-    mc "You said you had something from Hale's security cache. And I don't ignore a security chief who suddenly wants to talk off-record."
-
-    show kira tense at focus_on
-    thought "Kira slides the slate across the scratched steel table. Her hand stays resting on the edge—steel-blue eyes locked onto mine."
-
+    show kira tense at pos_closeup, focus_on
     $ unlock_log("log_kira_directive")
 
-    kira "Directive 09-BLACK. Sent to my terminal twelve hours before you docked. Hale ordered me to keep you off the Executive Deck until a Helios retrieval frigate—the VANGUARD-IV—reaches orbit in seventy-two hours."
+    kira "Secret order 09-BLACK. Hale told me to keep you off the top deck until a company warship arrives in seventy-two hours."
+    mc "Seventy-two hours. Exact same time as our 'solar storm' blackout."
 
-    mc "Seventy-two hours. The exact duration of our 'solar blackout.'"
+    show kira vulnerable at pos_closeup, focus_on
+    kira "He never told me the air would fail. I didn't sign up to trap eighty-four civilians just to guard his secret prize."
 
-    show kira vulnerable at focus_on
-    kira "I didn't know he was going to choke the station to buy time. And I sure as hell didn't sign up to play prison guard over eighty-four civilians for whatever corporate prize is sitting in Sub-Deck 0."
+    show kira blush at pos_closeup, focus_on
+    thought "She steps around the table, stopping inches away. All her tough armor drops."
 
-    thought "She stands up and walks around the edge of the table—stopping barely a foot away. There's no weapon in her hand now, just raw, coiled intensity."
-
-    show kira blush at react_lean_close
-    kira "If I burn Directive 09-BLACK, Helios strips my rank and buries me in an orbital cell. So look me in the eye, [player_name]—and don't lie to me."
-    kira "Are you really the one honest person left on this tin can?"
+    kira "If I leak this file, Helios throws me in prison. So look at me, [player_name]—can I actually trust you?"
 
     menu:
-        "Kira is closer than she's ever let anyone stand."
+        "Kira is closer than she's let anyone get."
 
-        "Hold her gaze without flinching. \"Stand with me, Kira. I won't let you burn alone.\"":
+        "Meet her eyes. \"Stand with me, Kira. I won't let you take the fall alone.\"":
             $ adjust_affinity("kira", 2)
             $ flag_kira_respected = True
-            mc "Look at me, Kira. I don't work for Hale's cover-up—I work for the people breathing this air. If you cross that line with me, I swear on my life you won't stand there alone."
-            show kira blush at focus_on
-            thought "For a heartbeat, the fierce corporate watchdog vanishes—replaced by a woman who has guarded her own back for so long she barely remembers what partnership feels like."
-            thought "Her fingers catch the collar of my jacket—not a threat, a quiet, electric claim—pulling me an inch closer."
-            kira "...Damn you, Mercer. Do you have any idea how dangerous it is to make me trust you?"
-            mc "Then I'll just have to prove I'm worth the risk."
-            show kira warm at focus_on
-            kira "You'd better. Because from tonight on, you're stuck with me."
+            $ flag_ep1_kira_intimate = True
+            window hide
+            show screen cinematic_letterbox
+            show screen vfx_orbital_dust
+            scene cg kira_messhall_romance at cam_romance_drift, vfx_romance_bloom(0.62, 0.0) with shot_dissolve
+            call screen kinetic_caption("Her fingers catch my collar, pulling me an inch closer—armor finally gone.", "DECK 03 // OFF THE RECORD", style_mode="intimate", accent="#FF7B6B")
+            mc "I work for the people breathing this air, not Hale. Cross this line with me, and I've got your back all the way."
+            kira "Damn you, Mercer. Do you know how dangerous it is when I start trusting someone?"
+            mc "Then I'll make sure I earn it."
+            kira "You'd better. Because now you're stuck with me."
+            hide screen cinematic_letterbox
 
-        "Offer a steady hand. \"We're partners, Chief. Let's tear Hale's lock wide open.\"":
+        "Offer your hand. \"We're partners, Chief. Let's open Sub-Deck 0.\"":
             $ adjust_affinity("kira", 1)
             $ flag_kira_respected = True
-            mc "No lies, no corporate spin. You and me—we keep this crew alive and drag the truth out of Sub-Deck 0."
-            show kira warm at focus_on
-            thought "Her grip is firm, warm, and lingering half a second longer than strictly professional."
+            mc "No lies, no games. Together we keep this crew alive and expose Sub-Deck 0."
+            show kira warm at pos_closeup, focus_on
             kira "Deal, Mediator. God help Marcus Hale."
+
+    jump ep1_cliffhanger
+
+
+## ============================================================================
+## EPISODE 1 SPOTLIGHT C — SOLO DIAGNOSTIC ROUTE
+## ============================================================================
+label ep1_route_solo:
+    $ set_location("CREW QUARTERS // NIGHT DIAGNOSTICS")
+    $ adjust_morale(2)
+    $ adjust_affinity("tomas", 1)
+
+    play music "audio/bgm/bgm_station_calm.mp3" fadeout 0.9 fadein 1.2
+    scene bg mc_quarters at bg_cinematic with slow_fade
+
+    window hide
+    call screen kinetic_caption("Keep a clear head. No distractions—just the truth keeping eighty-four people alive.", "BERTH 04-A // SOLO AUDIT", style_mode="tactical", accent="#68D8FF")
+
+    thought "I decline both invites and lock my room. Plugging my hardware key into the terminal pulls up Hale's deleted orders."
+
+    $ unlock_log("log_kira_directive")
+    $ unlock_log("log_oversight_cipher")
+
+    thought "Order 09-BLACK: lock down Sub-Deck 0 until a Helios warship arrives in seventy-two hours. Tomas pings me too—he's ready to help tomorrow."
 
     jump ep1_cliffhanger
 
@@ -510,46 +633,63 @@ label ep1_cliffhanger:
     $ alert_mode = True
     $ set_deck_status("exec", "CRITICAL")
 
-    stop music fadeout 0.4
+    stop music fadeout 0.35
     play sound "audio/sfx/comms_static.wav"
-    with flash_red
-    play music "audio/bgm/alert_tension.wav" fadein 0.8
+    show screen vfx_alert_sweep
+    show screen cinematic_letterbox
+    scene cg subdeck_signal_shock at cam_shockwave_impact, vfx_resonance_pulse with cut_crimson
+    play music "audio/bgm/bgm_subdeck_anomaly.mp3" fadein 0.7
 
-    thought "Suddenly—both of our terminals violently chime at once. Not a station broadcast. A raw, jagged local pulse tearing straight through the deck shielding."
+    window hide
+    call screen kinetic_caption("IT ISN'T A ROCK. IT'S LISTENING TO US.", "LIVE SIGNAL // SUB-DECK 0 — CARGO VAULT C", style_mode="alert")
 
     play sound "audio/sfx/datapad_ping.wav"
     $ unlock_log("log_subdeck_ping")
 
-    aria "WARNING: UNAUTHORIZED LOCAL TRANSMISSION DETECTED. ORIGIN: SUB-DECK 0 — CARGO VAULT C."
+    aria "Warning: illegal radio signal detected. Source: Sub-Deck 0, Cargo Vault C."
 
-    comms "« ...IF ANYONE RECEIVES THIS—DO NOT LET HALE POWER THE CONTAINMENT RING! »"
-    comms "« IT ISN'T MINERAL. IT'S LISTENING TO US! CHECK THE MESS HALL VENTILATION LOCKERS BEFORE O2 DROPS BELOW— »"
+    comms "« ...IF ANYONE HEARS THIS—STOP HALE FROM TURNING ON THE RING! »"
+    comms "« IT'S NOT A MINERAL! IT'S LISTENING TO US! CHECK THE MESS HALL LOCKERS BEFORE THE AIR— »"
 
     play sound "audio/sfx/comms_static.wav"
-    with shake_light
+    with shake_heavy
 
-    thought "The voice cuts off in a shriek of harmonic static—a low, crystalline hum vibrating faintly beneath the soles of our boots."
+    thought "The voice cuts to harsh static—leaving a deep, cold hum shaking right through the floor under our boots."
 
+    hide screen cinematic_letterbox
     if flag_ep1_night_route == "elena":
+        scene bg observation_alert at cam_handheld_alert with shot_dissolve
         show elena tense at stage_center, focus_on
-        elena "[player_name]... did you feel that through the floor? That's the exact frequency my patients were screaming about."
-        mc "Someone's still alive down in Sub-Deck 0—and Hale just cut their carrier."
-        elena "Then we don't have seventy-two hours. We barely have tonight."
-    else:
+        elena "[player_name]... feel the floor vibrating? That's the exact hum my patients heard."
+        mc "Someone's still alive down in Sub-Deck 0—and Hale just cut them off."
+        elena "Then we don't have three days. We barely have tonight."
+    elif flag_ep1_night_route == "kira":
+        scene bg mess_hall at cam_handheld_alert with shot_dissolve
         show kira tense at stage_center, focus_on
-        kira "Cargo Vault C is supposed to be unmanned. Who the hell did Hale lock down there?!"
-        mc "Whoever sabotaged the scrubbers—or whoever tried to warn us. And whatever they pulled off Nereid-B isn't dormant anymore."
-        kira "Lock your Datapad, Mercer. Tomorrow we break into Sub-Deck 0."
+        kira "Cargo Vault C is supposed to be empty! Who did Hale lock down there?!"
+        mc "Whoever tried to warn us. And whatever they pulled from the moon is waking up."
+        kira "Gear up, Mercer. At sunrise, we break into Sub-Deck 0."
+    else:
+        scene bg corridor_alert at cam_handheld_alert with shot_dissolve
+        show tomas tense at stage_center, focus_on
+        tomas "[player_name]! Someone's trapped down in Cargo Vault C!"
+        mc "Hale faked the blackout and locked one of his own crew underground. Rest up, Tomas—tomorrow we crack that vault open."
+        tomas "Count me in, Mediator."
 
     hide screen vfx_orbital_dust
+    hide screen vfx_alert_sweep
+    hide screen vfx_reactor_sparks
     window hide
-    stop music fadeout 2.0
+    stop music fadeout 1.8
     scene black with slow_fade
-    pause 0.6
+    pause 0.5
 
     $ hud_visible = False
     $ alert_mode = False
+    $ persistent.ep1_completed = True
 
     ## Display Interactive Episode 1 Completion & Stats Debrief
     call screen episode_summary_card
+    if _return == "ep2":
+        jump ep2_start
     return
